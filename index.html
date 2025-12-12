@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Satwik Badana | The Prompt Artist</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Cinematic & Tech -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;600;800&family=Orbitron:wght@400;700;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- GSAP Animation Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <style>
+      :root {
+        --color-bg: #050505;
+        --color-text: #e0e0e0;
+        --color-accent: #ff2a2a; /* Revolt Red */
+        --color-neon-blue: #00d2ff;
+        --color-matrix: #00ff41;
+      }
+
+      body {
+        background-color: var(--color-bg);
+        color: var(--color-text);
+        font-family: "Montserrat", sans-serif;
+        overflow-x: hidden;
+        cursor: crosshair; /* Gaming feel */
+      }
+
+      h1,
+      h2,
+      h3 {
+        font-family: "Orbitron", sans-serif;
+        text-transform: uppercase;
+      }
+
+      .cinematic-font {
+        font-family: "Cinzel", serif;
+      }
+
+      /* Hide scrollbar for Chrome/Safari/Opera */
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #000;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #333;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--color-accent);
+      }
+
+      /* Utilities */
+      .text-glow {
+        text-shadow: 0 0 10px rgba(255, 42, 42, 0.7);
+      }
+      .text-glow-blue {
+        text-shadow: 0 0 10px rgba(0, 210, 255, 0.7);
+      }
+      .text-glow-green {
+        text-shadow: 0 0 10px rgba(0, 255, 65, 0.7);
+      }
+
+      .horizontal-container {
+        width: 500%; /* 5 Sections width */
+        height: 100%;
+        display: flex;
+        flex-wrap: nowrap;
+      }
+
+      .panel {
+        width: 100vw;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        padding: 2rem;
+        border-right: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      /* Card Styles */
+      .skill-card {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition: all 0.3s ease;
+        backdrop-filter: blur(10px);
+      }
+      .skill-card:hover {
+        transform: translateY(-10px);
+        border-color: var(--color-neon-blue);
+        box-shadow: 0 0 20px rgba(0, 210, 255, 0.2);
+      }
+
+      .revolt-card {
+        background: linear-gradient(
+          180deg,
+          rgba(20, 0, 0, 0.9) 0%,
+          rgba(50, 0, 0, 0.8) 100%
+        );
+        border: 1px solid var(--color-accent);
+        box-shadow: 0 0 30px rgba(255, 42, 42, 0.1);
+      }
+
+      /* Custom Cursor Follower */
+      .cursor-dot {
+        width: 20px;
+        height: 20px;
+        background-color: var(--color-accent);
+        border-radius: 50%;
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        z-index: 9999;
+        mix-blend-mode: difference;
+        transition: width 0.2s, height 0.2s;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Custom Cursor -->
+    <div class="cursor-dot hidden md:block"></div>
+
+    <!-- MAIN SCROLL WRAPPER -->
+    <div id="wrapper" class="overflow-hidden">
+      <!-- SECTION 1: HERO (Vertical Entry) -->
+      <section
+        class="h-screen w-screen flex flex-col items-center justify-center relative z-10 bg-black"
+      >
+        <div class="absolute inset-0 z-0 opacity-30">
+          <!-- Background Video Placeholder or Static Noir Image -->
+          <img
+            src="./hero-satwik.jpg"
+            class="w-full h-full object-cover grayscale"
+            alt="Tech Background"
+          />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent"
+          ></div>
+        </div>
+
+        <div class="z-10 text-center px-4">
+          <div
+            class="mb-4 inline-block px-4 py-1 border border-white/20 rounded-full text-xs tracking-widest uppercase text-gray-400"
+          >
+            Portfolio v2.0
+          </div>
+
+          <!-- HERO IMAGE: Purple Phone Selfie -->
+          <div
+            class="w-32 h-32 md:w-48 md:h-48 mx-auto mb-6 rounded-full overflow-hidden border-2 border-white/20 relative group"
+          >
+            <div
+              class="absolute inset-0 bg-red-600/20 group-hover:bg-transparent transition duration-500"
+            ></div>
+            <img
+              src="./hero-satwik.jpg"
+              alt="Satwik Badana"
+              class="w-full h-full object-cover"
+            />
+          </div>
+
+          <h1
+            class="text-4xl md:text-7xl font-bold mb-2 tracking-tighter text-white"
+          >
+            SATWIK <span class="text-red-600">BADANA</span>
+          </h1>
+          <h2
+            class="text-xl md:text-3xl text-gray-400 font-light tracking-wide cinematic-font mb-8"
+          >
+            The Prompt Artist
+          </h2>
+
+          <p
+            class="max-w-xl mx-auto text-gray-400 text-sm md:text-base leading-relaxed mb-10 font-mono"
+          >
+            "Most marketers guess. I engineer. <br />
+            Code • Chaos • Community • Content"
+          </p>
+
+          <div
+            class="flex flex-col md:flex-row gap-4 justify-center items-center"
+          >
+            <a
+              href="#journey-start"
+              class="px-8 py-3 bg-red-600 text-black font-bold uppercase tracking-wider hover:bg-red-500 transition-colors skew-x-[-10deg]"
+            >
+              <span class="skew-x-[10deg] block">Enter The System</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="absolute bottom-10 animate-bounce">
+          <i data-lucide="chevrons-down" class="text-white/50 w-8 h-8"></i>
+        </div>
+      </section>
+
+      <!-- HORIZONTAL SCROLL TRIGGER WRAPPER -->
+      <div
+        id="scroll-container"
+        class="h-screen w-screen overflow-hidden relative bg-black"
+      >
+        <!-- THE HORIZONTAL TRACK -->
+        <div class="horizontal-container flex">
+          <!-- PANEL 1: INTRODUCTION (The transition) -->
+          <section id="journey-start" class="panel bg-black z-20">
+            <h2
+              class="text-6xl md:text-9xl font-black text-transparent bg-clip-text bg-gradient-to-r from-gray-700 to-gray-900 absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 select-none z-0"
+            >
+              ORIGIN
+            </h2>
+            <div class="z-10 max-w-4xl text-center">
+              <h3 class="text-3xl md:text-5xl text-white mb-6">
+                Not A Typical Resume.
+              </h3>
+              <p class="text-lg text-gray-400 leading-loose">
+                This is a journey through data, rebellion, and code. <br />
+                Scroll right to witness the evolution of an
+                <span class="text-blue-400">Engineer-Marketer</span>.
+              </p>
+              <div
+                class="mt-8 flex items-center justify-center gap-2 text-red-500"
+              >
+                <span>SCROLL RIGHT</span>
+                <i data-lucide="arrow-right"></i>
+              </div>
+            </div>
+          </section>
+
+          <!-- PANEL 2: THE ARSENAL (SKILLS) -->
+          <section class="panel bg-zinc-950">
+            <div class="absolute top-10 left-10 md:left-20">
+              <h2 class="text-4xl md:text-6xl text-white text-glow-blue">
+                THE ARSENAL
+              </h2>
+              <p class="text-blue-400 font-mono text-sm mt-2">
+                /// SKILL_LOADOUT_INIT
+              </p>
+            </div>
+
+            <div
+              class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-6xl z-10 mt-10"
+            >
+              <!-- Card 1 -->
+              <div class="skill-card p-8 rounded-xl relative group">
+                <div
+                  class="absolute -top-4 -right-4 bg-blue-500 text-black font-bold px-3 py-1 text-xs"
+                >
+                  LVL 99
+                </div>
+                <i data-lucide="cpu" class="w-10 h-10 text-blue-500 mb-4"></i>
+                <h3 class="text-xl font-bold mb-2">The Core</h3>
+                <p class="text-gray-400 text-sm mb-4">
+                  Building the digital skeleton.
+                </p>
+                <div class="flex flex-wrap gap-2">
+                  <span
+                    class="bg-blue-500/10 text-blue-300 px-2 py-1 text-xs border border-blue-500/20"
+                    >Java</span
+                  >
+                  <span
+                    class="bg-blue-500/10 text-blue-300 px-2 py-1 text-xs border border-blue-500/20"
+                    >Python</span
+                  >
+                  <span
+                    class="bg-blue-500/10 text-blue-300 px-2 py-1 text-xs border border-blue-500/20"
+                    >JS/HTML/CSS</span
+                  >
+                </div>
+              </div>
+
+              <!-- Card 2 -->
+              <div
+                class="skill-card p-8 rounded-xl border-blue-500/50 shadow-[0_0_15px_rgba(0,210,255,0.1)]"
+              >
+                <i
+                  data-lucide="brain-circuit"
+                  class="w-10 h-10 text-purple-500 mb-4"
+                ></i>
+                <h3 class="text-xl font-bold mb-2">The Brain (AI)</h3>
+                <p class="text-gray-400 text-sm mb-4">
+                  I don't just use AI; I command it.
+                </p>
+                <div class="flex flex-wrap gap-2">
+                  <span
+                    class="bg-purple-500/10 text-purple-300 px-2 py-1 text-xs border border-purple-500/20 font-bold"
+                    >PROMPT ENGINEERING</span
+                  >
+                  <span
+                    class="bg-purple-500/10 text-purple-300 px-2 py-1 text-xs border border-purple-500/20"
+                    >Generative AI</span
+                  >
+                  <span
+                    class="bg-purple-500/10 text-purple-300 px-2 py-1 text-xs border border-purple-500/20"
+                    >Data Analysis</span
+                  >
+                </div>
+              </div>
+
+              <!-- Card 3 -->
+              <div class="skill-card p-8 rounded-xl">
+                <i data-lucide="mic" class="w-10 h-10 text-green-500 mb-4"></i>
+                <h3 class="text-xl font-bold mb-2">The Voice</h3>
+                <p class="text-gray-400 text-sm mb-4">
+                  Data tells me what to say. Psychology tells me how.
+                </p>
+                <div class="flex flex-wrap gap-2">
+                  <span
+                    class="bg-green-500/10 text-green-300 px-2 py-1 text-xs border border-green-500/20"
+                    >Content Writing</span
+                  >
+                  <span
+                    class="bg-green-500/10 text-green-300 px-2 py-1 text-xs border border-green-500/20"
+                    >Crisis Mgmt</span
+                  >
+                  <span
+                    class="bg-green-500/10 text-green-300 px-2 py-1 text-xs border border-green-500/20"
+                    >Leadership</span
+                  >
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- PANEL 3: THE INTERN REVOLT (The Highlight) -->
+          <section
+            class="panel relative overflow-hidden"
+            style="background-color: #0a0000"
+          >
+            <!-- Background Smoke/Fire Effect Placeholder -->
+            <div class="absolute inset-0 z-0">
+              <img
+                src="https://Image.unsplash.com/photo-1542259681-d4cd71c4c813?q=80&w=2069&auto=format&fit=crop"
+                class="w-full h-full object-cover opacity-20 mix-blend-screen"
+                alt="Fire Background"
+              />
+            </div>
+
+            <div
+              class="z-10 flex flex-col md:flex-row items-center justify-between w-full max-w-7xl gap-10"
+            >
+              <div class="md:w-1/2 space-y-6">
+                <div
+                  class="inline-block bg-red-600/20 border border-red-600 text-red-500 px-4 py-1 text-sm font-bold tracking-widest mb-4 animate-pulse"
+                >
+                  ⚠ PROJECT: REVOLT
+                </div>
+                <h2
+                  class="text-5xl md:text-7xl font-bold text-white leading-tight"
+                >
+                  THE FAILED <br />
+                  <span class="text-red-600 text-glow">REVOLUTION</span>
+                </h2>
+                <p class="text-gray-400 text-lg">
+                  I saw a ₹50 Crore Scam. I didn't stay silent. I built an army.
+                  <br /><br />
+                  <span class="text-white italic"
+                    >"The project 'failed' technically, but succeeded socially.
+                    I united students against the fake internship
+                    ecosystem."</span
+                  >
+                </p>
+
+                <div class="flex gap-4 mt-6">
+                  <a
+                    href="https://drive.google.com/drive/folders/1lkO_TumO1k6d9b0IPMgJwaRbm72ooq2Z?usp=drive_link"
+                    target="_blank"
+                    class="flex items-center gap-2 px-6 py-3 bg-red-600 hover:bg-red-700 text-white font-bold transition-all border border-red-500"
+                  >
+                    <i data-lucide="hard-drive"></i> ACCESS WAR ROOM
+                  </a>
+                  <a
+                    href="https://github.com/satwikbadana-2005/failed-pan-intern-revolt"
+                    target="_blank"
+                    class="flex items-center gap-2 px-6 py-3 border border-gray-600 hover:border-white text-gray-300 hover:text-white transition-all"
+                  >
+                    <i data-lucide="github"></i> THE CODE
+                  </a>
+                </div>
+              </div>
+
+              <!-- REVOLT EMBLEM IMAGE -->
+              <div class="md:w-1/2 flex justify-center">
+                <div
+                  class="relative w-80 h-80 md:w-96 md:h-96 bg-black/50 rounded-full border-4 border-red-600/30 flex items-center justify-center p-4 backdrop-blur-sm"
+                >
+                  <div
+                    class="absolute inset-0 animate-spin-slow border-t-2 border-red-500 rounded-full"
+                  ></div>
+                  <img
+                    src="community icon.jpg"
+                    alt="Revolt Emblem"
+                    class="w-full h-full object-contain drop-shadow-[0_0_15px_rgba(255,0,0,0.5)]"
+                  />
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- PANEL 4: PROJECTS (Matrix Vibe) -->
+          <section class="panel bg-black border-l border-green-900/30">
+            <div class="absolute top-10 right-10 md:right-20 text-right">
+              <h2 class="text-4xl md:text-6xl text-white text-glow-green">
+                INNOVATION
+              </h2>
+              <p class="text-green-500 font-mono text-sm mt-2">
+                /// CODE_FROM_CHAOS
+              </p>
+            </div>
+
+            <div
+              class="w-full max-w-6xl mt-16 grid grid-cols-1 md:grid-cols-2 gap-8"
+            >
+              <!-- Main Featured Project -->
+              <div
+                class="md:col-span-2 bg-green-900/10 border border-green-500/30 p-8 rounded-lg relative overflow-hidden group"
+              >
+                <div
+                  class="absolute top-0 right-0 bg-green-500 text-black px-4 py-1 font-bold text-xs"
+                >
+                  FLAGSHIP
+                </div>
+                <h3 class="text-3xl text-white font-bold mb-2 font-mono">
+                  Random Comment Generator
+                </h3>
+                <p class="text-green-400 mb-6 font-mono text-sm">
+                  Automated engagement tool built for the Revolt.
+                </p>
+                <p class="text-gray-400 mb-6">
+                  Generates context-aware comments instantly. No thinking
+                  required. Just tap and deploy.
+                </p>
+                <div class="flex gap-4">
+                  <a
+                    href="https://github.com/satwikbadana-2005/failed-intern-revolt-Random-comment-Generator"
+                    class="text-green-400 hover:text-white underline decoration-green-500 underline-offset-4"
+                    >View Source Code ></a
+                  >
+                </div>
+              </div>
+
+              <!-- Side Project 1 -->
+              <div
+                class="bg-zinc-900 border border-zinc-800 p-6 rounded-lg hover:border-white transition-colors"
+              >
+                <div class="flex justify-between items-start mb-4">
+                  <h3 class="text-xl font-bold">Nike Shoe-Card</h3>
+                  <i data-lucide="shopping-bag" class="text-gray-500"></i>
+                </div>
+                <p class="text-gray-400 text-sm mb-4">
+                  A UI/UX experiment in pure HTML/CSS focusing on product
+                  aesthetics.
+                </p>
+                <a
+                  href="https://github.com/satwikbadana-2005/shoe-card"
+                  class="text-sm text-white border-b border-transparent hover:border-white"
+                  >Check Repo</a
+                >
+              </div>
+
+              <!-- Side Project 2 -->
+              <div
+                class="bg-zinc-900 border border-zinc-800 p-6 rounded-lg hover:border-white transition-colors"
+              >
+                <div class="flex justify-between items-start mb-4">
+                  <h3 class="text-xl font-bold">To-Do List</h3>
+                  <i data-lucide="check-square" class="text-gray-500"></i>
+                </div>
+                <p class="text-gray-400 text-sm mb-4">
+                  Managing chaos with Java Script. Store, complete, delete.
+                  Simple & efficient.
+                </p>
+                <a
+                  href="https://github.com/satwikbadana-2005/To-do-list"
+                  class="text-sm text-white border-b border-transparent hover:border-white"
+                  >Check Repo</a
+                >
+              </div>
+            </div>
+          </section>
+
+          <!-- PANEL 5: TIMELINE & EDUCATION -->
+          <section class="panel bg-zinc-950">
+            <h2 class="text-5xl font-bold mb-12 text-white">THE TIMELINE</h2>
+
+            <div
+              class="relative border-l-2 border-gray-800 ml-4 space-y-12 max-w-2xl"
+            >
+              <!-- Item 1 -->
+              <div class="relative pl-8">
+                <span
+                  class="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-red-600"
+                ></span>
+                <div class="text-sm text-red-500 font-mono mb-1">
+                  2023 - PRESENT (In Progress)
+                </div>
+                <h3 class="text-2xl font-bold text-white">VIT-AP University</h3>
+                <p class="text-gray-400">
+                  Bachelor of Technology (B.Tech) - 8.61 CGPA
+                </p>
+                <p class="text-gray-500 text-sm mt-2">
+                  "The Laboratory." Refining skills in Problem Solving and
+                  Analytical Reasoning.
+                </p>
+              </div>
+
+              <!-- Item 2 -->
+              <div class="relative pl-8">
+                <span
+                  class="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-gray-600"
+                ></span>
+                <div class="text-sm text-gray-500 font-mono mb-1">
+                  2021 - 2023
+                </div>
+                <h3 class="text-xl font-bold text-white">
+                  Sri Chaitanya College
+                </h3>
+                <p class="text-gray-400">Intermediate - Grade: 949</p>
+              </div>
+
+              <!-- Item 3 -->
+              <div class="relative pl-8">
+                <span
+                  class="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-gray-600"
+                ></span>
+                <div class="text-sm text-gray-500 font-mono mb-1">
+                  2009 - 2021
+                </div>
+                <h3 class="text-xl font-bold text-white">
+                  St. Joseph's High School
+                </h3>
+                <p class="text-gray-400">CISCE - 96%</p>
+                <p class="text-gray-500 text-sm mt-2">
+                  "The Foundation." Strong base in core academic disciplines.
+                </p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- FOOTER / CONTACT (Back to Vertical) -->
+      <footer
+        class="bg-black py-20 px-4 border-t border-gray-900 relative overflow-hidden"
+      >
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+          <!-- FOOTER IMAGE: Satwik (Black Shirt) -->
+          <div
+            class="w-32 h-32 mx-auto rounded-full overflow-hidden mb-6 border-2 border-white/20"
+          >
+            <img
+              src="./footer-satwik.jpg"
+              alt="Satwik Profile"
+              class="w-full h-full object-cover"
+            />
+          </div>
+
+          <h2 class="text-4xl md:text-6xl font-bold text-white mb-6">
+            HIRE THE HYBRID
+          </h2>
+          <p class="text-gray-400 text-lg mb-10 max-w-2xl mx-auto">
+            I leverage data to turn "views" into specific consumer insights.
+            <br />
+            Whether you need a Java developer or a Social Media Strategist, I
+            bring the data and the drama.
+          </p>
+
+          <div class="flex flex-wrap justify-center gap-6 mb-12">
+            <a
+              href="https://www.linkedin.com/in/satwik-badana"
+              target="_blank"
+              class="flex items-center gap-2 text-white hover:text-blue-500 transition-colors text-xl font-bold"
+            >
+              <i data-lucide="linkedin"></i> LinkedIn
+            </a>
+            <a
+              href="https://github.com/satwikbadana-2005"
+              target="_blank"
+              class="flex items-center gap-2 text-white hover:text-gray-400 transition-colors text-xl font-bold"
+            >
+              <i data-lucide="github"></i> GitHub
+            </a>
+            <a
+              href="https://www.instagram.com/mr.satwik7"
+              target="_blank"
+              class="flex items-center gap-2 text-white hover:text-pink-500 transition-colors text-xl font-bold"
+            >
+              <i data-lucide="instagram"></i> Instagram
+            </a>
+            <a
+              href="tel:7672099064"
+              class="flex items-center gap-2 text-white hover:text-green-500 transition-colors text-xl font-bold"
+            >
+              <i data-lucide="phone"></i> Call Me
+            </a>
+          </div>
+
+          <p class="text-xs text-gray-700 font-mono">
+            VERIFIED STAT: 100% CHARISMA (JUST KIDDING... UNLESS? 😜) <br />
+            © 2025 Satwik Badana. Engineered with Chaos.
+          </p>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Script to Initialize Icons and Animations -->
+    <script>
+      // Initialize Lucide Icons
+      lucide.createIcons();
+
+      // Register ScrollTrigger
+      gsap.registerPlugin(ScrollTrigger);
+
+      // Custom Cursor Logic
+      const cursor = document.querySelector(".cursor-dot");
+
+      document.addEventListener("mousemove", (e) => {
+        cursor.style.left = e.clientX + "px";
+        cursor.style.top = e.clientY + "px";
+      });
+
+      document.addEventListener("mousedown", () => {
+        cursor.style.transform = "scale(0.8)";
+      });
+
+      document.addEventListener("mouseup", () => {
+        cursor.style.transform = "scale(1)";
+      });
+
+      // Hover effect for links to grow cursor
+      const links = document.querySelectorAll("a, button");
+      links.forEach((link) => {
+        link.addEventListener("mouseenter", () => {
+          cursor.style.transform = "scale(2.5)";
+          cursor.style.opacity = "0.5";
+        });
+        link.addEventListener("mouseleave", () => {
+          cursor.style.transform = "scale(1)";
+          cursor.style.opacity = "1";
+        });
+      });
+
+      // Horizontal Scroll Animation
+      let sections = gsap.utils.toArray(".panel");
+
+      gsap.to(sections, {
+        xPercent: -100 * (sections.length - 1),
+        ease: "none",
+        scrollTrigger: {
+          trigger: "#scroll-container",
+          pin: true,
+          scrub: 1,
+          snap: 1 / (sections.length - 1),
+          end: () =>
+            "+=" + document.querySelector("#scroll-container").offsetWidth * 2, // Controls speed of scroll
+        },
+      });
+
+      // Intro Text Animation
+      gsap.from("h1", {
+        duration: 1.5,
+        y: 100,
+        opacity: 0,
+        ease: "power4.out",
+        delay: 0.5,
+      });
+
+      gsap.from(".cinematic-font", {
+        duration: 1.5,
+        y: 50,
+        opacity: 0,
+        ease: "power4.out",
+        delay: 0.8,
+      });
+    </script>
+  </body>
+</html>
